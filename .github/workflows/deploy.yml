@@ -16,5 +16,11 @@ jobs:
       - name: 安裝 Ansible
         run: pip install ansible
 
+      - name: 設定 SSH Key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/ansible_key
+          chmod 600 ~/.ssh/ansible_key
+
       - name: 執行 Ansible Playbook
         run: ansible-playbook -i hosts.ini deploy.yml

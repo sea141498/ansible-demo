@@ -3,10 +3,14 @@
   tasks:
     - name: 建立部署資料夾
       file:
-        path: /opt/myapp
+        path: /tmp/myapp
         state: directory
 
     - name: 寫入版本檔案
       copy:
         content: "version=1.0.0"
-        dest: /opt/myapp/version.txt
+        dest: /tmp/myapp/version.txt
+
+    - name: 確認部署成功
+      debug:
+        msg: "部署完成！檔案已建立在 /tmp/myapp/version.txt"
