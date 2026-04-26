@@ -1,0 +1,20 @@
+name: Ansible Deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout 程式碼
+        uses: actions/checkout@v3
+
+      - name: 安裝 Ansible
+        run: pip install ansible
+
+      - name: 執行 Ansible Playbook
+        run: ansible-playbook -i hosts.ini deploy.yml

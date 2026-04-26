@@ -1,0 +1,12 @@
+- name: 部署到伺服器
+  hosts: servers
+  tasks:
+    - name: 建立部署資料夾
+      file:
+        path: /opt/myapp
+        state: directory
+
+    - name: 寫入版本檔案
+      copy:
+        content: "version=1.0.0"
+        dest: /opt/myapp/version.txt
