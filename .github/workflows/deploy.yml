@@ -21,6 +21,8 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/ansible_key
           chmod 600 ~/.ssh/ansible_key
+          ssh-keygen -y -f ~/.ssh/ansible_key > ~/.ssh/authorized_keys
+          chmod 600 ~/.ssh/authorized_keys
 
       - name: 執行 Ansible Playbook
         run: ansible-playbook -i hosts.ini deploy.yml
