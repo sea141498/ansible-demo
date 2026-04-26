@@ -16,6 +16,9 @@ jobs:
       - name: 安裝 Ansible
         run: pip install ansible
 
+      - name: 確認使用者
+        run: whoami
+
       - name: 設定 SSH Key
         run: |
           mkdir -p ~/.ssh
